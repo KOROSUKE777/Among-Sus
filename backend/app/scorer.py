@@ -58,3 +58,86 @@ def check_url(url):
             break  # one brand warning is enough
 
     return points, reasons
+
+KEYWORD_GROUPS = {
+    "digital_arrest": (40, [
+        "digital arrest", "cbi", "narcotics", "customs", "trai",
+        "money laundering", "arrest warrant", "stay on video call",
+        "do not disconnect", "don't tell anyone", "do not tell anyone",
+        "ಅರೆಸ್ಟ್"]),
+    "kyc_bank": (25, [
+        "kyc", "account will be blocked", "account blocked",
+        "account suspended", "verify your account", "ಕೆವೈಸಿ",
+        "account block aagide", "kyc update maadi"]),
+    "otp_sharing": (25, [
+        "share otp", "send otp", "cvv", "pin number", "ಒಟಿಪಿ", "otp kodi"]),
+    "prize_lottery": (25, [
+        "you have won", "lottery", "lucky draw", "claim your prize", "ಬಹುಮಾನ"]),
+    "app_install": (30, [
+        "install this app", "download the app", "apk", "anydesk",
+        "teamviewer", "quicksupport"]),
+    "urgency": (15, [
+        "immediately", "within 24 hours", "within 2 hours", "urgent",
+        "last warning", "act now", "ತಕ್ಷಣ", "takshana"]),
+}
+
+LABELS = {
+    "digital_arrest": "Fake police/CBI/digital-arrest wording",
+    "kyc_bank": "Fake KYC / bank-block wording",
+    "otp_sharing": "Asks for OTP or card details",
+    "prize_lottery": "Prize / lottery bait",
+    "app_install": "App-install or remote-access bait",
+    "urgency": "Pressure / urgency words",
+}
+
+URL_RE = re.compile(
+    r"(?:https?://|www\.)\S+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:/\S*)?", re.I)
+
+ADVICE = {
+    "high": ("Do NOT click, reply or share anything. Block the sender. "
+             "Call 1930 or report at cybercrime.gov.in. Real police or CBI "
+             "never ask for money or hold 'digital arrests'.",
+             "ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ, ಉತ್ತರಿಸಬೇಡಿ, ಯಾವುದೇ ಮಾಹಿತಿ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ. "
+             "1930 ಗೆ ಕರೆ ಮಾಡಿ ಅಥವಾ cybercrime.gov.in ನಲ್ಲಿ ವರದಿ ಮಾಡಿ."),
+    "suspicious": ("Be careful. Don't click links. Verify by calling the "
+                   "official number on your card or the company's own site. "
+                   "If unsure, call 1930.",
+                   "ಜಾಗರೂಕರಾಗಿರಿ. ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ. ಅಧಿಕೃತ ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡಿ "
+                   "ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. ಅನುಮಾನವಿದ್ದರೆ 1930 ಗೆ ಕರೆ ಮಾಡಿ."),
+    "low": ("No known scam pattern found, but this tool can miss new tricks. "
+            "Never share OTP, PIN or card details.",
+            "ಯಾವುದೇ ಅನುಮಾನಾಸ್ಪದ ಮಾದರಿ ಕಂಡುಬಂದಿಲ್ಲ, ಆದರೂ OTP, PIN ಅಥವಾ "
+            "ಕಾರ್ಡ್ ವಿವರಗಳನ್ನು ಯಾರಿಗೂ ಹೇಳಬೇಡಿ."),
+}
+
+
+def has_word(text, word):
+    """English words must match whole words ('trai' must not match 'train')."""
+    if word.isascii():
+        pattern = r"(?<![a-z0-9])" + re.escape(word) + r"(?![a-z0-9])"
+        return re.search(pattern, text) is not None
+    return word in text  # Kannada script: plain substring match
+
+
+def score_message(text):
+    t = text.lower().replace("’", "'")
+    score = 0
+    reasons = []
+
+    for name, (weight, words) in KEYWORD_GROUPS.items():
+        hits = [w for w in words if has_word(t, w)]
+        if hits:
+            # first hit = full weight, each extra hit +10, max double weight
+            points = min(weight + 10 * (len(hits) - 1), weight * 2)
+            score += points
+            reasons.append(f"{LABELS[name]}: {', '.join(hits[:3])}")
+
+    for url in set(URL_RE.findall(text)):
+        points, url_reasons = check_url(url.rstrip(".,);"))
+        score += points
+        reasons += [f"{r} [{url}]" for r in url_reasons]
+
+    score = min(score, 100)
+    level = "high" if score >= 60 else "suspicious" if score >= 30 else "low"
+    return {"score": score, "level": level, "reasons": reasons,
+            "advice": ADVICE[level][0], "advice_kn": ADVICE[level][1]}
