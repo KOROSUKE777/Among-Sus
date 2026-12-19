@@ -1,7 +1,7 @@
 from pathlib import Path
-from fastapi import FastAPI
-from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from fastapi import FastAPI  # type: ignore[import-not-found]
+from fastapi.staticfiles import StaticFiles  # type: ignore[import-not-found]
+from pydantic import BaseModel  # type: ignore[import-not-found]
 from .scorer import score_message
 
 app = FastAPI(title="ScamCheck")

@@ -3,187 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ScamCheck</title>
+<title>Among Sus – Scam &amp; Phishing Awareness for India</title>
+<meta name="description" content="Among Sus helps you spot phishing messages, digital arrest scams and fake apps. Check a suspicious message and learn safety rules in English, Hindi and Kannada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-  :root{--bg:#f4f6fb;--ink:#14213d;--muted:#55607a;--card:#fff;--brand:#3b4cca;
-        --low:#1b8a3f;--suspicious:#b7791f;--high:#c62828}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font-family:Inter,"Noto Sans Kannada",system-ui,sans-serif;font-size:18px;line-height:1.5}
-  .wrap{max-width:620px;margin:0 auto;padding:16px}
-  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-  h1{margin:0;font-size:1.6rem}
-  .sub{color:var(--muted);margin:4px 0 16px}
-  button,a.btn{font:inherit;min-height:52px;border-radius:12px;border:2px solid var(--brand);
-       padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;
-       justify-content:center;text-decoration:none;font-weight:600}
-  .ghost{background:#fff;color:var(--brand)}
-  .primary{background:var(--brand);color:#fff;flex:1}
-  button:disabled{opacity:.6;cursor:wait}
-  textarea{width:100%;min-height:150px;padding:14px;font:inherit;border:2px solid #cfd5e6;
-       border-radius:12px;resize:vertical}
-  textarea:focus{outline:3px solid #b9c1f5;border-color:var(--brand)}
-  .row{display:flex;gap:10px;margin-top:10px}
-  .chips{margin:14px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .chips span{color:var(--muted);font-size:.9rem}
-  .chip{min-height:40px;font-size:.9rem;padding:0 12px;border-radius:99px;
-        background:#e8ebfb;border:none;color:var(--brand)}
-  #out{margin-top:18px}
-  .card{background:var(--card);border-radius:16px;padding:18px;border:3px solid var(--c);
-        box-shadow:0 4px 14px rgba(20,33,61,.08)}
-  .low{--c:var(--low)} .suspicious{--c:var(--suspicious)} .high{--c:var(--high)}
-  .verdict{display:flex;align-items:center;gap:12px;color:var(--c);font-weight:800;font-size:1.5rem}
-  .verdict small{margin-left:auto;font-size:1rem}
-  .bar{height:14px;background:#e6e8f0;border-radius:99px;overflow:hidden;margin:12px 0}
-  .fill{height:100%;width:0;background:var(--c);transition:width .6s}
-  h3{margin:16px 0 6px;font-size:1.05rem}
-  ul{margin:0;padding-left:22px} li{margin-bottom:4px}
-  .actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-  .call{background:var(--high);border-color:var(--high);color:#fff;font-size:1.2rem}
-  .msg{color:var(--high);font-weight:600}
-  footer{color:var(--muted);font-size:.85rem;margin-top:22px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Kannada:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1 id="title"></h1>
-    <button id="lang" class="ghost"></button>
-  </header>
-  <p class="sub" id="sub"></p>
 
-  <textarea id="msg"></textarea>
+<header class="nav">
+  <a class="brand" href="#home">🛡️ Among Sus</a>
+  <nav>
+    <a href="#check" data-i18n="nav_check">ScamCheck</a>
+    <a href="#safe" data-i18n="nav_safe">Stay Safe</a>
+    <a href="#videos" data-i18n="nav_videos">Videos</a>
+    <a href="#about" data-i18n="nav_about">About</a>
+  </nav>
+  <select id="lang" aria-label="Language"></select>
+</header>
+
+<section id="home" class="hero">
+  <h1 data-i18n="hero_title">Don't get scammed. Check first.</h1>
+  <p data-i18n="hero_sub">Among Sus helps you spot phishing messages, fake "digital arrest" calls and dangerous apps.</p>
+  <a class="btn primary" href="#check" data-i18n="hero_cta">Check a message</a>
+</section>
+
+<section id="check">
+  <h2 data-i18n="check_title">ScamCheck</h2>
+  <p class="sub" data-i18n="check_sub">Paste an SMS, WhatsApp message or link you received.</p>
+  <textarea id="msg" data-i18n-ph="ph" placeholder="Paste the message here…"></textarea>
   <div class="row">
-    <button id="paste" class="ghost"></button>
-    <button id="go" class="primary"></button>
+    <button id="paste" class="ghost" data-i18n="paste">Paste</button>
+    <button id="clear" class="ghost" data-i18n="clear">Clear</button>
+    <button id="go" class="primary" data-i18n="go">Check</button>
   </div>
-  <div class="chips"><span id="exlabel"></span><span id="chips"></span></div>
-
+  <div class="chips"><span data-i18n="ex_label">Try an example:</span> <span id="chips"></span></div>
   <div id="out" aria-live="polite"></div>
-  <footer><div id="privacy"></div><div id="limits"></div></footer>
-</div>
+  <p class="note" data-i18n="privacy">🔒 Your message is not saved.</p>
+  <p class="note" data-i18n="limits">This is an awareness aid, not a guarantee. It can miss new tricks.</p>
+</section>
 
-<script>
-const T = {
-  en: {title:"🛡️ ScamCheck", sub:"Paste an SMS, WhatsApp message or link you received.",
-    ph:"Paste the message here…", paste:"Paste", go:"Check", going:"Checking…",
-    exlabel:"Try an example:", ex:["Digital arrest","KYC message","Normal message"],
-    why:"Why it was flagged", none:"No known scam pattern found.", todo:"What to do",
-    call:"📞 Call 1930 (cyber helpline)", report:"Report at cybercrime.gov.in",
-    share:"Warn family on WhatsApp", privacy:"🔒 Your message is not saved.",
-    limits:"This is an awareness aid, not a guarantee. It can miss new tricks.",
-    empty:"Please paste a message first.", err:"Could not reach the server. Try again.",
-    levels:{low:"Low risk",suspicious:"Suspicious",high:"High risk"}, toggle:"ಕನ್ನಡ",
-    shareMsg:"⚠️ Messages like this can be scams. Don't click links or share OTP. Call 1930 if in doubt."},
-  kn: {title:"🛡️ ಸ್ಕ್ಯಾಮ್‌ಚೆಕ್", sub:"ನಿಮಗೆ ಬಂದ SMS, WhatsApp ಸಂದೇಶ ಅಥವಾ ಲಿಂಕ್ ಇಲ್ಲಿ ಹಾಕಿ.",
-    ph:"ಸಂದೇಶವನ್ನು ಇಲ್ಲಿ ಅಂಟಿಸಿ…", paste:"ಪೇಸ್ಟ್", go:"ಪರಿಶೀಲಿಸಿ", going:"ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…",
-    exlabel:"ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ:", ex:["ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್","KYC ಸಂದೇಶ","ಸಾಮಾನ್ಯ ಸಂದೇಶ"],
-    why:"ಅನುಮಾನಕ್ಕೆ ಕಾರಣಗಳು", none:"ಯಾವುದೇ ಅನುಮಾನಾಸ್ಪದ ಮಾದರಿ ಕಂಡುಬಂದಿಲ್ಲ.", todo:"ಏನು ಮಾಡಬೇಕು",
-    call:"📞 1930 ಗೆ ಕರೆ ಮಾಡಿ (ಸೈಬರ್ ಸಹಾಯವಾಣಿ)", report:"cybercrime.gov.in ನಲ್ಲಿ ವರದಿ ಮಾಡಿ",
-    share:"WhatsApp ನಲ್ಲಿ ಕುಟುಂಬಕ್ಕೆ ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಿ", privacy:"🔒 ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಉಳಿಸಲಾಗುವುದಿಲ್ಲ.",
-    limits:"ಇದು ಅರಿವು ಮೂಡಿಸುವ ಸಾಧನ ಮಾತ್ರ. ಹೊಸ ರೀತಿಯ ವಂಚನೆಗಳನ್ನು ಇದು ಗುರುತಿಸದಿರಬಹುದು.",
-    empty:"ಮೊದಲು ಸಂದೇಶವನ್ನು ಹಾಕಿ.", err:"ಸರ್ವರ್ ತಲುಪಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    levels:{low:"ಕಡಿಮೆ ಅಪಾಯ",suspicious:"ಅನುಮಾನಾಸ್ಪದ",high:"ಹೆಚ್ಚಿನ ಅಪಾಯ"}, toggle:"English",
-    shareMsg:"⚠️ ಈ ರೀತಿಯ ಸಂದೇಶಗಳು ವಂಚನೆಯಾಗಿರಬಹುದು. ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ, OTP ಹೇಳಬೇಡಿ. ಅನುಮಾನವಿದ್ದರೆ 1930 ಗೆ ಕರೆ ಮಾಡಿ."}
-};
+<section id="safe">
+  <h2 data-i18n="safe_title">Stay Safe</h2>
+  <div id="tips" class="grid"></div>
+</section>
 
-const EXAMPLES = [
-  "This is CBI. Your Aadhaar is linked to money laundering. Stay on video call and don't tell anyone.",
-  "Your SBI account will be blocked. Update KYC now: http://sbi-kyc-update.xyz/login",
-  "Hi, are you coming to class tomorrow? Bring the notes."
-];
-const ICON = {low:"✅", suspicious:"⚠️", high:"🚨"};
+<section id="videos">
+  <h2 data-i18n="videos_title">Learn with videos</h2>
+  <div id="vids" class="grid"></div>
+</section>
 
-const $ = id => document.getElementById(id);
-let lang = "en", last = null;
-const t = k => T[lang][k];
+<section id="about">
+  <h2 data-i18n="about_title">About Among Sus</h2>
+  <p data-i18n="about_text">Among Sus is a community awareness project that helps people spot phishing, digital arrest scams and fake apps. It is an awareness aid, not a guarantee.</p>
+</section>
 
-function el(tag, text, cls){
-  const e = document.createElement(tag);
-  if (text !== undefined) e.textContent = text;   // textContent = safe, no HTML injection
-  if (cls) e.className = cls;
-  return e;
-}
-
-function applyText(){
-  document.documentElement.lang = lang;
-  ["title","sub","exlabel","privacy","limits"].forEach(k => $(k).textContent = t(k));
-  $("msg").placeholder = t("ph");
-  $("paste").textContent = t("paste");
-  $("go").textContent = t("go");
-  $("lang").textContent = t("toggle");
-  $("chips").replaceChildren();
-  t("ex").forEach((label, i) => {
-    const b = el("button", label, "chip");
-    b.onclick = () => { $("msg").value = EXAMPLES[i]; };
-    $("chips").append(b);
-  });
-  if (last) render(last);
-}
-
-function render(d){
-  const out = $("out");
-  out.replaceChildren();
-  const card = el("div", undefined, "card " + d.level);
-
-  const v = el("div", undefined, "verdict");
-  v.append(el("span", ICON[d.level]), el("span", t("levels")[d.level]), el("small", d.score + "/100"));
-  const bar = el("div", undefined, "bar");
-  const fill = el("div", undefined, "fill");
-  bar.append(fill);
-  card.append(v, bar);
-
-  card.append(el("h3", t("why")));
-  if (d.reasons.length){
-    const ul = el("ul");
-    d.reasons.forEach(r => ul.append(el("li", r)));
-    card.append(ul);
-  } else card.append(el("p", t("none")));
-
-  card.append(el("h3", t("todo")));
-  card.append(el("p", lang === "kn" ? d.advice_kn : d.advice));
-
-  const actions = el("div", undefined, "actions");
-  const call = el("a", t("call"), "btn call"); call.href = "tel:1930";
-  const rep = el("a", t("report"), "btn ghost"); rep.href = "https://cybercrime.gov.in";
-  rep.target = "_blank"; rep.rel = "noopener";
-  const sh = el("a", t("share"), "btn ghost");
-  sh.href = "https://wa.me/?text=" + encodeURIComponent(t("shareMsg"));
-  sh.target = "_blank"; sh.rel = "noopener";
-  actions.append(call, rep, sh);
-  card.append(actions);
-
-  out.append(card);
-  setTimeout(() => { fill.style.width = d.score + "%"; }, 50);  // animates the bar
-  card.scrollIntoView({behavior:"smooth", block:"nearest"});
-}
-
-$("lang").onclick = () => { lang = lang === "en" ? "kn" : "en"; applyText(); };
-
-$("paste").onclick = async () => {
-  try { $("msg").value = await navigator.clipboard.readText(); } catch (e) { $("msg").focus(); }
-};
-
-$("go").onclick = async () => {
-  const text = $("msg").value.trim();
-  const out = $("out");
-  if (!text){ out.replaceChildren(el("p", t("empty"), "msg")); return; }
-  $("go").disabled = true; $("go").textContent = t("going");
-  try {
-    const r = await fetch("/check", {method:"POST",
-      headers:{"Content-Type":"application/json"}, body: JSON.stringify({text})});
-    if (!r.ok) throw new Error("bad response");
-    last = await r.json();
-    render(last);
-  } catch (e) {
-    out.replaceChildren(el("p", t("err"), "msg"));
-  }
-  $("go").disabled = false; $("go").textContent = t("go");
-};
-
-applyText();
-</script>
+<footer>Community project · ISE, Sambhram Institute of Technology</footer>
+<script src="/app.js"></script>
 </body>
 </html>

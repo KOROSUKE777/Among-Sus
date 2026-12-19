@@ -1,84 +1,91 @@
 import re
 from urllib.parse import urlparse
 
-#Link shortners are used by scammers inorder to fool people into clicking on malicious links. 
-SHORTNERS = {"bit.ly","tinyurl.com","adf.ly","goo.gl","ow.ly","is.gd","buff.ly","t.co","tiny.cc","lc.chat","soo.gd","shorte.st","cutt.ly","is.gd","rb.gy","v.gd","tr.im","cli.gs","po.st","bc.vc","u.to","ity.im","q.gs","twurl.nl","snipurl.com","short.to"}
+# Link shorteners hide where you're really going
+SHORTENERS = {"bit.ly", "tinyurl.com", "t.co", "goo.gl", "cutt.ly",
+              "is.gd", "rb.gy", "shorturl.at", "ow.ly"}
 
-# Domain endings are loveeedd by scammers as they can be used to create malicious domains that look similar to legitimate ones.
-RISKY_TLDS = (".xyz",".top",".club",".online",".site",".website",".space",".tech",".store",".fun",".info",".biz",".work",".pro",".pw",".io",".me",".click",".loan",".work",".buzz",".buzz",".cfd",".sbs",".live",".online",".link",".win",".vip",".party",".stream",".download",".host",".today",".world",".solutions",".support",".services",".company",".digital",".network",".systems",".media"  )
+# Domain endings scammers love because they're cheap
+RISKY_TLDS = (".xyz", ".top", ".click", ".loan", ".work", ".icu",
+              ".buzz", ".cfd", ".sbs", ".live", ".online")
 
-#Brand names are often used by scammers to create malicious domains that look similar to legitimate ones.
-BRANDS  = ["paypal","amazon","apple","google","microsoft","facebook","instagram","twitter","linkedin","netflix","spotify","uber","airbnb","dropbox","slack","zoom","salesforce","adobe","intel","nvidia","amd","tesla","nike","coca-cola","pepsi","mcdonalds","starbucks","walmart","target","sbi","hdfc","icici","axis","kotak","yesbank","paytm","phonepe","googlepay","amazonpay","bhim","upi","amazon.in","flipkart","myntra","ajio","snapdeal","shopclues","payu","razorpay","instamojo","cashfree","citruspay","paytm.com","amazon.in","flipkart.com","myntra.com","ajio.com","snapdeal.com","shopclues.com","canara","hdfc","icici","axis","kotak","yesbank","paytm","phonepe","googlepay","amazonpay","bhim","upi","irtctc","uidai","aadhaar","pan","passport","driving license","voter id","ration card","trai","gst","income tax","pf","epf","pension","insurance","lic","sbi","hdfc","icici","axis","kotak","yesbank","paytm","phonepe","googlepay","amazonpay","bhim","upi"]
+# Brand names scammers imitate
+BRANDS = ["sbi", "hdfc", "icici", "axis", "paytm", "phonepe", "amazon",
+          "flipkart", "irctc", "uidai", "aadhaar", "trai", "canara"]
 
-#The Real Websites of those brands are used to compare with the domains in the links to check if they are malicious or not.
-OFFICIAL = {"sbi.co.in","hdfcbank.com","icicibank.com","axisbank.com","kotak.com","yesbank.in","paytm.com","phonepe.com","googlepay.com","amazonpay.in","bhimupi.org.in","amazon.in","flipkart.com","myntra.com","ajio.com","snapdeal.com","shopclues.com","onlinesbi.sbi","amazon.com","trai.gov.in","uidai.gov.in","pan.utiitsl.com","passportindia.gov.in","parivahan.gov.in","voterportal.eci.gov.in","epfindia.gov.in","licindia.in","irctc.co.in","gst.gov.in","incometaxindiaefiling.gov.in","pfms.nic.in","epfindia.gov.in","licindia.in","sbi.co.in","hdfcbank.com","icicibank.com","axisbank.com","kotak.com","yesbank.in","paytm.com","phonepe.com","googlepay.com","amazonpay.in","bhimupi.org.in","amazon.in","flipkart.com","myntra.com","ajio.com","snapdeal.com","shopclues.com","onlinesbi.sbi","amazon.com","trai.gov.in","uidai.gov.in","pan.utiitsl.com","passportindia.gov.in","parivahan.gov.in","voterportal.eci.gov.in","epfindia.gov.in","licindia.in","irctc.co.in","gst.gov.in","incometaxindiaefiling.gov.in","pfms.nic.in"}
+# The REAL websites of those brands
+OFFICIAL = {"sbi.co.in", "onlinesbi.sbi", "hdfcbank.com", "icicibank.com",
+            "axisbank.com", "paytm.com", "phonepe.com", "amazon.in",
+            "amazon.com", "flipkart.com", "irctc.co.in", "uidai.gov.in",
+            "canarabank.com", "trai.gov.in"}
+
 
 def check_url(url):
-    """Look at one link.Return (points ,list_of_reasons)."""
-    # urpalse needs "http://" in front to understand the url properly. If it is not there, we add it.
+    """Look at one link. Return (points, list of (code, detail))."""
     full = url if "://" in url else "http://" + url
-    host = (urlparse(full).hostname or " ").lower().rstrip(".")
+    host = (urlparse(full).hostname or "").lower().rstrip(".")
     if not host:
         return 0, []
 
     points = 0
-    reasons = []
+    found = []
 
-    if host in SHORTNERS:
+    if host in SHORTENERS:
         points += 20
-        reasons.append("Shortened link hides the real destination")
-
-    # 4 groups of 1-3 digits separated by dots, like 192.168.1.5
+        found.append(("url_shortener", host))
     if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", host):
         points += 30
-        reasons.append("Link uses a raw IP address")
-
+        found.append(("url_ip", host))
     if host.endswith(RISKY_TLDS):
         points += 20
-        reasons.append("Unusual domain ending often used in scams")
-
+        found.append(("url_tld", host))
     if urlparse(full).path.lower().endswith(".apk"):
         points += 40
-        reasons.append("Link downloads an APK file")
-
+        found.append(("url_apk", host))
     if "xn--" in host:
         points += 15
-        reasons.append("Look-alike characters in the domain")
-
+        found.append(("url_punycode", host))
     if host.count("-") >= 2:
         points += 10
-        reasons.append("Many hyphens in domain, common in fake sites")
-
-    # Fake brand: the name appears in the domain but it's not the real site
+        found.append(("url_hyphens", host))
     for brand in BRANDS:
         is_official = any(host == o or host.endswith("." + o) for o in OFFICIAL)
         if brand in host and not is_official:
             points += 30
-            reasons.append(f"Domain imitates '{brand}' but is not the official site")
-            break  # one brand warning is enough
-
-    return points, reasons
+            found.append(("url_brand", host))
+            break
+    return points, found
 
 KEYWORD_GROUPS = {
     "digital_arrest": (40, [
         "digital arrest", "cbi", "narcotics", "customs", "trai",
         "money laundering", "arrest warrant", "stay on video call",
         "do not disconnect", "don't tell anyone", "do not tell anyone",
-        "ಅರೆಸ್ಟ್"]),
+        # Kannada
+        "ಅರೆಸ್ಟ್", "ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್", "ಸಿಬಿಐ",
+        # Hindi + Hinglish
+        "डिजिटल अरेस्ट", "सीबीआई", "गिरफ्तार", "मनी लॉन्ड्रिंग",
+        "वीडियो कॉल पर रहें", "किसी को न बताएं", "किसी को न बताएँ",
+        "gireftari", "kisi ko mat batana"]),
     "kyc_bank": (25, [
         "kyc", "account will be blocked", "account blocked",
-        "account suspended", "verify your account", "ಕೆವೈಸಿ",
-        "account block aagide", "kyc update maadi"]),
+        "account suspended", "verify your account",
+        "ಕೆವೈಸಿ", "account block aagide", "kyc update maadi",
+        "केवाईसी", "खाता बंद", "खाता ब्लॉक",
+        "kyc update karo", "aapka account band", "khata band"]),
     "otp_sharing": (25, [
-        "share otp", "send otp", "cvv", "pin number", "ಒಟಿಪಿ", "otp kodi"]),
+        "share otp", "send otp", "cvv", "pin number", "ಒಟಿಪಿ", "otp kodi",
+        "ओटीपी बताएं", "ओटीपी शेयर", "otp batao", "otp bhejo"]),
     "prize_lottery": (25, [
-        "you have won", "lottery", "lucky draw", "claim your prize", "ಬಹುಮಾನ"]),
+        "you have won", "lottery", "lucky draw", "claim your prize",
+        "ಬಹುಮಾನ", "लॉटरी", "इनाम जीता", "inaam jeeta"]),
     "app_install": (30, [
         "install this app", "download the app", "apk", "anydesk",
-        "teamviewer", "quicksupport"]),
+        "teamviewer", "quicksupport", "ऐप डाउनलोड"]),
     "urgency": (15, [
         "immediately", "within 24 hours", "within 2 hours", "urgent",
-        "last warning", "act now", "ತಕ್ಷಣ", "takshana"]),
+        "last warning", "act now", "ತಕ್ಷಣ", "takshana",
+        "तुरंत", "turant"]),
 }
 
 LABELS = {
@@ -127,17 +134,15 @@ def score_message(text):
     for name, (weight, words) in KEYWORD_GROUPS.items():
         hits = [w for w in words if has_word(t, w)]
         if hits:
-            # first hit = full weight, each extra hit +10, max double weight
-            points = min(weight + 10 * (len(hits) - 1), weight * 2)
-            score += points
-            reasons.append(f"{LABELS[name]}: {', '.join(hits[:3])}")
+            score += min(weight + 10 * (len(hits) - 1), weight * 2)
+            reasons.append({"code": name, "detail": ", ".join(hits[:3])})
 
     for url in set(URL_RE.findall(text)):
-        points, url_reasons = check_url(url.rstrip(".,);"))
+        points, found = check_url(url.rstrip(".,);"))
         score += points
-        reasons += [f"{r} [{url}]" for r in url_reasons]
+        for code, _ in found:
+            reasons.append({"code": code, "detail": url})
 
     score = min(score, 100)
     level = "high" if score >= 60 else "suspicious" if score >= 30 else "low"
-    return {"score": score, "level": level, "reasons": reasons,
-            "advice": ADVICE[level][0], "advice_kn": ADVICE[level][1]}
+    return {"score": score, "level": level, "reasons": reasons}
