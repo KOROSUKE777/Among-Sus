@@ -7,7 +7,7 @@ A multilingual (English, Hindi, Kannada) scam-awareness tool for India. Paste a 
 SMS, WhatsApp message or link and get a risk score, the reasons it was flagged, and safe next
 steps. Built as a community project at ISE, Sambhram Institute of Technology.
 
-**Live demo:** <your Render link>
+**Live demo: https://among-sus.onrender.com/ ** 
 
 ## Why
 Phishing messages, fake "digital arrest" calls and malicious APKs target elders, shopkeepers
@@ -51,3 +51,5 @@ Hindi and Kannada keyword lists are small. It is an awareness aid, not a guarant
 
 ## License
 MIT
+
+[def]: https://among-sus.onrender.com/
