@@ -28,7 +28,6 @@ function gauge(score) {
   setTimeout(() => { svg.querySelector(".needle").style.transform = `rotate(${-90 + 1.8 * score}deg)`; }, 60);
   return svg;
 }
-$("home").prepend(gauge(85));
 
 const baseRender = render;
 render = function (d) {
