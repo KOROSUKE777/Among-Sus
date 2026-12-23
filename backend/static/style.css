@@ -47,6 +47,7 @@ textarea:focus{outline:3px solid #b9c1f5;border-color:var(--brand)}
 .card ul{margin:0;padding-left:22px} .card li{margin-bottom:4px}
 .actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .card .btn{width:100%}
+.linkcard{width:100%;height:auto;min-height:52px;padding:12px 16px;text-align:left;justify-content:flex-start}
 .call{background:var(--high);border-color:var(--high);color:#fff}
 .msg{color:var(--high);font-weight:600}
 

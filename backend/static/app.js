@@ -90,14 +90,23 @@ async function loadVideos() {
 
 function renderVideos() {
   const box = $("vids"); box.replaceChildren();
-  const list = VIDEOS.filter(v => v.id && !v.id.startsWith("PASTE"));
+  const list = VIDEOS.filter(v => !(v.id || "").startsWith("PASTE"));
   if (!list.length) { box.append(el("p", T.videos_soon || "Videos coming soon.")); return; }
   list.forEach(v => {
     const wrap = el("div", undefined, "video");
-    const f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id);
-    f.title = v.title; f.loading = "lazy"; f.allowFullscreen = true;
-    wrap.append(f, el("p", v.title));
+    if (v.type === "video" || v.type === "playlist") {
+      const base = "https://www.youtube-nocookie.com/embed/";
+      const f = document.createElement("iframe");
+      f.src = v.type === "playlist"
+        ? base + "videoseries?list=" + encodeURIComponent(v.id)
+        : base + encodeURIComponent(v.id);
+      f.title = v.title; f.loading = "lazy"; f.allowFullscreen = true;
+      wrap.append(f, el("p", v.title));
+    } else {
+      const a = el("a", "▶ " + v.title, "btn ghost linkcard");
+      a.href = v.url; a.target = "_blank"; a.rel = "noopener";
+      wrap.append(a);
+    }
     box.append(wrap);
   });
 }
@@ -107,79 +116,6 @@ function shareText(d) {
           ICON[d.level] + " " + T.levels[d.level] + " (" + d.score + "/100)",
           T.share_tail, location.origin].join("\n");
 }
-
-function render(d) {
-  const out = $("out"); out.replaceChildren();
-  const card = el("div", undefined, "card " + d.level);
-
-  const v = el("div", undefined, "verdict");
-  v.append(el("span", ICON[d.level]), el("span", T.levels[d.level]), el("small", d.score + "/100"));
-  const bar = el("div", undefined, "bar");
-  const fill = el("div", undefined, "fill");
-  bar.append(fill);
-  card.append(v, bar, el("h3", T.why));
-
-  if (d.reasons.length) {
-    const ul = el("ul");
-    d.reasons.forEach(r => {
-      const label = (T.reasons && T.reasons[r.code]) || r.code;
-      ul.append(el("li", label + ": " + r.detail));
-    });
-    card.append(ul);
-  } else {
-    card.append(el("p", T.none));
-  }
-
-  card.append(el("h3", T.todo), el("p", T.advice[d.level]));
-
-    if (d.level !== "low") {
-    const actions = el("div", undefined, "actions");
-
-    const call = el("a", "📞 " + T.call, "btn call");
-    call.href = "tel:1930";
-
-    const rep = el("a", "🌐 " + T.report, "btn ghost");
-    rep.href = "https://cybercrime.gov.in";
-    rep.target = "_blank"; rep.rel = "noopener";
-
-    const share = el("a", "💬 " + T.share, "btn ghost");
-    share.href = "https://wa.me/?text=" + encodeURIComponent(shareText(d));
-    share.target = "_blank"; share.rel = "noopener";
-
-    actions.append(call, rep, share);
-    card.append(actions);
-  }
-
-  out.append(card);
-  setTimeout(() => { fill.style.width = d.score + "%"; }, 50);
-}
-
-$("paste").onclick = async () => {
-  try { $("msg").value = await navigator.clipboard.readText(); }
-  catch (e) { $("msg").focus(); }
-};
-
-$("clear").onclick = () => {
-  $("msg").value = ""; $("out").replaceChildren();
-  last = null; lastText = ""; $("msg").focus();
-};
-
-$("go").onclick = async () => {
-  const text = $("msg").value.trim();
-  const out = $("out");
-  if (!text) { out.replaceChildren(el("p", T.empty, "msg")); return; }
-  $("go").disabled = true; $("go").textContent = T.going;
-  try {
-    const r = await fetch("/check", {method: "POST",
-      headers: {"Content-Type": "application/json"}, body: JSON.stringify({text})});
-    if (!r.ok) throw new Error("bad response");
-    last = await r.json(); lastText = text;
-    render(last);
-  } catch (e) {
-    out.replaceChildren(el("p", T.err, "msg"));
-  }
-  $("go").disabled = false; $("go").textContent = T.go;
-};
 
 const sel = $("lang");
 LANGS.forEach(l => sel.append(new Option(l.name, l.code)));
