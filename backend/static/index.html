@@ -8,66 +8,133 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Kannada:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--ink:#14213d;--muted:#55607a;--brand:#3b4cca;
-      --low:#1b8a3f;--suspicious:#b7791f;--high:#c62828}
+:root{
+  --bg:#f4f6fb;
+  --surface:#ffffff;
+  --ink:#14213d;
+  --muted:#55607a;
+  --brand:#3b4cca;
+  --brand-dark:#2c3aa6;
+  --border:#cfd5e6;
+  --low:#1b8a3f;
+  --suspicious:#b7791f;
+  --high:#c62828;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.55;
-     font-family:Inter,"Noto Sans Devanagari","Noto Sans Kannada",system-ui,sans-serif}
-section{max-width:760px;margin:0 auto;padding:28px 16px;scroll-margin-top:70px}
-h2{margin:0 0 8px}
-.sub,.note{color:var(--muted)} .note{font-size:.85rem;margin:6px 0}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px}
+body{
+  margin:0;
+  background:radial-gradient(circle at top, #eef2ff 0%, var(--bg) 48%);
+  color:var(--ink);
+  font-size:18px;
+  line-height:1.55;
+  font-family:Inter,"Noto Sans Devanagari","Noto Sans Kannada",system-ui,sans-serif;
+}
+section{max-width:780px;margin:0 auto;padding:28px 16px;scroll-margin-top:76px}
+h2{margin:0 0 8px;letter-spacing:-0.015em}
+.sub,.note{color:var(--muted)}
+.note{font-size:.85rem;margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px 16px 36px}
 
-.nav{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 2px 8px rgba(20,33,61,.08);
-     display:flex;align-items:center;gap:12px;padding:8px 14px;flex-wrap:wrap}
-.brand{font-weight:800;color:var(--brand);text-decoration:none;font-size:1.2rem}
-.nav nav{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap}
-.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
-select{font:inherit;min-height:40px;border-radius:10px;border:2px solid #cfd5e6;padding:0 8px;background:#fff}
+.nav{
+  position:sticky;top:0;z-index:10;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(20,33,61,.06);
+  box-shadow:0 4px 16px rgba(20,33,61,.06);
+  display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;
+}
+.brand{font-weight:800;color:var(--brand);text-decoration:none;font-size:1.2rem;letter-spacing:-0.02em}
+.nav nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{
+  color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;
+  padding:4px 2px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;
+}
+.nav nav a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+select{
+  font:inherit;min-height:40px;border-radius:10px;border:2px solid var(--border);
+  padding:0 10px;background:var(--surface);color:var(--ink);cursor:pointer;
+}
 
-.hero{text-align:center;padding-top:48px}
-.hero h1{font-size:2rem;line-height:1.2;margin:0 0 10px}
+.hero{
+  text-align:center;
+  padding-top:52px;
+  padding-bottom:36px;
+}
+.hero h1{font-size:clamp(1.85rem,4vw,2.45rem);line-height:1.18;margin:0 0 12px;letter-spacing:-0.025em}
+.hero p{max-width:580px;margin:0 auto 20px;color:var(--muted)}
 
-button,a.btn{font:inherit;min-height:52px;border-radius:12px;border:2px solid var(--brand);
-     padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;
-     justify-content:center;text-decoration:none;font-weight:600}
-.ghost{background:#fff;color:var(--brand)}
-.primary{background:var(--brand);color:#fff}
+button,a.btn{
+  font:inherit;min-height:52px;border-radius:12px;border:2px solid var(--brand);
+  padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;
+  justify-content:center;text-decoration:none;font-weight:600;
+  transition:transform .12s ease,background-color .15s ease,box-shadow .15s ease;
+}
+button:active,a.btn:active{transform:translateY(1px)}
+.ghost{background:var(--surface);color:var(--brand)}
+.ghost:hover{background:#eef1fe}
+.primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(59,76,202,.2)}
+.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
 .row .primary{flex:1}
 button:disabled{opacity:.6;cursor:wait}
-textarea{width:100%;min-height:150px;padding:14px;font:inherit;border:2px solid #cfd5e6;
-     border-radius:12px;resize:vertical}
+
+textarea{
+  width:100%;min-height:150px;padding:14px 16px;font:inherit;
+  background:var(--surface);color:var(--ink);
+  border:2px solid var(--border);border-radius:14px;resize:vertical;
+  box-shadow:inset 0 1px 3px rgba(20,33,61,.04);
+}
 textarea:focus{outline:3px solid #b9c1f5;border-color:var(--brand)}
-.row{display:flex;gap:10px;margin-top:10px}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .chips{margin:14px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.9rem}
 #chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:40px;font-size:.9rem;padding:0 12px;border-radius:99px;
-      background:#e8ebfb;border:none;color:var(--brand)}
+.chip{
+  min-height:38px;font-size:.88rem;padding:0 14px;border-radius:999px;
+  background:#e8ebfb;border:1px solid transparent;color:var(--brand);
+}
+.chip:hover{background:#dce1fa;border-color:#c4ccf5}
 
 #out{margin-top:16px}
-.card{background:#fff;border-radius:16px;padding:18px;border:3px solid var(--c);
-      box-shadow:0 4px 14px rgba(20,33,61,.08)}
+.card{
+  background:var(--surface);border-radius:18px;padding:20px;border:3px solid var(--c);
+  box-shadow:0 8px 24px rgba(20,33,61,.08);
+}
 .low{--c:var(--low)} .suspicious{--c:var(--suspicious)} .high{--c:var(--high)}
 .verdict{display:flex;align-items:center;gap:12px;color:var(--c);font-weight:800;font-size:1.5rem}
-.verdict small{margin-left:auto;font-size:1rem}
+.verdict small{margin-left:auto;font-size:1rem;background:rgba(20,33,61,.05);padding:4px 10px;border-radius:999px}
 .bar{height:14px;background:#e6e8f0;border-radius:99px;overflow:hidden;margin:12px 0}
-.fill{height:100%;width:0;background:var(--c);transition:width .6s}
+.fill{height:100%;width:0;background:var(--c);transition:width .6s ease}
 .card h3{margin:16px 0 6px;font-size:1.05rem}
 .card ul{margin:0;padding-left:22px} .card li{margin-bottom:4px}
 .actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .card .btn{width:100%}
 .call{background:var(--high);border-color:var(--high);color:#fff}
+.call:hover{filter:brightness(.95)}
 .msg{color:var(--high);font-weight:600}
 
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.tip{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(20,33,61,.06)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.tip{
+  background:var(--surface);border-radius:16px;padding:16px;
+  border:1px solid rgba(20,33,61,.06);
+  box-shadow:0 4px 14px rgba(20,33,61,.05);
+}
 .tip h3{margin:0 0 6px;font-size:1.05rem}
 .tip p{margin:0;color:var(--muted);font-size:.95rem}
-.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
-.video p{margin:6px 0 0;font-weight:600}
+.video{
+  background:var(--surface);border-radius:16px;padding:12px;
+  border:1px solid rgba(20,33,61,.06);
+  box-shadow:0 4px 14px rgba(20,33,61,.05);
+}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}
+.video p{margin:10px 2px 2px;font-weight:600;font-size:.95rem}
 .linkcard{width:100%;height:auto;min-height:52px;padding:12px 16px;text-align:left;justify-content:flex-start}
+
+@media (max-width:560px){
+  .nav nav{margin-left:0;width:100%;gap:10px}
+  .row .ghost{flex:1}
+}
 </style>
+<link rel="stylesheet" href="/polish.css">
 </head>
 <body>
 
@@ -118,7 +185,7 @@ textarea:focus{outline:3px solid #b9c1f5;border-color:var(--brand)}
   <p data-i18n="about_text">Among Sus is a community awareness project that helps people spot phishing, digital arrest scams and fake apps. It is an awareness aid, not a guarantee.</p>
 </section>
 
-<footer>Community project · ISE, Sambhram Institute of Technology</footer>
+<footer>Among Sus (AIN'T NO BIH GONNA SCAM US)</footer>
 
 <script>
 const LANGS = [
@@ -127,10 +194,9 @@ const LANGS = [
   {code: "kn", name: "ಕನ್ನಡ"}
 ];
 
-// Add real short videos here: {type:"video", id:"YOUTUBE_ID", title:"..."}
 const VIDEOS = [
-  {type: "playlist", id: "PLcsj1x9n9h4gL6KQ9fH8CVeGRxrhdcGoE",
-   title: "NCERT: Emerging Concerns in Cyberspace (includes an I4C session on digital arrest)"},
+  {type: "video", id: "3RMWM4oNQ8A", title: "Scam & phishing awareness video 1"},
+  {type: "video", id: "FUHERaMk0z8", title: "Scam & phishing awareness video 2"},
   {type: "channel", url: "https://www.youtube.com/@cyberdosti4c",
    title: "Cyber Dost (I4C, Ministry of Home Affairs): official YouTube channel"},
   {type: "link", url: "https://i4c.mha.gov.in/awareness.aspx",
@@ -328,11 +394,9 @@ try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
 if (!TEXT[lang]) lang = "en";
 let T = TEXT[lang], last = null, lastText = "";
 
-// Shows problems on the page itself
 function showError(msg) { $("out").textContent = msg; }
 window.addEventListener("error", e => showError("JS error: " + e.message));
 
-// Builds one element. textContent keeps pasted HTML from ever running.
 function el(tag, text, cls) {
   const e = document.createElement(tag);
   if (text !== undefined) e.textContent = text;
@@ -340,7 +404,6 @@ function el(tag, text, cls) {
   return e;
 }
 
-// Makes links unclickable when shared, so we never spread a live scam link
 function defang(s) {
   return s.replace(/(https?:\/\/|www\.)\S+/gi,
     u => u.replace(/^http/i, "hxxp").replace(/\./g, "[.]"));
@@ -490,5 +553,6 @@ sel.value = lang;
 sel.onchange = () => setLang(sel.value);
 setLang(lang);
 </script>
+<script src="/extras.js"></script>
 </body>
 </html>

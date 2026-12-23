@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;800&family=Anek+Kannada:wght@400;600;800&family=Anek+Latin:wght@400;600;800&display=swap');
+:root{color-scheme:dark;--bg:#171b30;--surface:#222842;--ink:#eef0fb;--muted:#aab0d0;
+  --brand:#ffb224;--low:#4cd08a;--suspicious:#ffb224;--high:#ff6b6b;--line:#3a426b}
+body{font-family:"Anek Latin","Anek Devanagari","Anek Kannada",system-ui,sans-serif}
+.nav{background:var(--bg);box-shadow:none;border-bottom:1px solid var(--line)}
+select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
+textarea:focus,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hero{text-align:left}
+.hero h1{font-size:clamp(2.2rem,8vw,3.8rem);font-weight:800;line-height:1.1}
+.ghost{background:transparent}
+.primary{color:var(--bg)}
+.chip{background:var(--surface)}
+.card{background:var(--surface);box-shadow:none;border-width:0 0 0 6px}
+.call{color:var(--bg)}
+.bar,.verdict span:first-child{display:none}
+.verdict{justify-content:space-between}
+#tips{display:block}
+.tip{background:none;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line);padding:16px 0}
+.gauge{display:block;width:100%;max-width:280px;margin:0 auto 8px}
+.gauge path{fill:none;stroke-width:16}
+.needle{stroke:var(--ink);stroke-width:4;stroke-linecap:round;transform-origin:100px 100px;
+  transform:rotate(-90deg);transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
+.hero .gauge{margin:0 0 12px;max-width:220px}
+.extra{display:flex;gap:10px;margin-top:10px}
+.extra button{flex:1}
+@media (prefers-reduced-motion:reduce){.needle{transition:none}html{scroll-behavior:auto}}

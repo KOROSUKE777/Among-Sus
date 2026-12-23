@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://among-sus.onrender.com/sitemap.xml
